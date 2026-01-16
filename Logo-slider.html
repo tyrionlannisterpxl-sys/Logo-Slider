@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      /* Container for the marquee */
+      .marquee-container {
+        overflow: hidden;
+        user-select: none;
+        display: flex;
+        align-items: center;
+        background: transparent;
+        padding: 20px 0;
+      }
+
+      /* The moving track */
+      .marquee-content {
+        display: flex;
+        flex-shrink: 0;
+        gap: 60px;
+        counter-reset: item;
+        /* Speed: Adjust '30s' to make it faster or slower */
+        animation: scroll 30s linear infinite;
+      }
+
+      /* Styling for each logo */
+      .marquee-content img {
+        height: 50px; /* Adjust height of your logos */
+        width: auto;
+        object-fit: contain;
+        filter: grayscale(100%); /* Makes logos black & white */
+        opacity: 0.6;
+        transition: 0.3s;
+      }
+
+      .marquee-content img:hover {
+        filter: grayscale(0%);
+        opacity: 1;
+      }
+
+      /* The Animation */
+      @keyframes scroll {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(calc(-50% - 30px));
+        } /* Moves halfway through the double list */
+      }
+
+      /* Pause on hover */
+      .marquee-container:hover .marquee-content {
+        animation-play-state: paused;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="marquee-container">
+      <div class="marquee-content">
+        <img
+          src="https://static.wixstatic.com/media/311a72_11ec7d28daa0474dbff5d919fe4d7b5e~mv2.png"
+          alt="Logo 1"
+        />
+
+        <img
+          src="https://static.wixstatic.com/media/311a72_0efc54c722e44c09864df20bef63682e~mv2.png"
+          alt="Logo 1"
+        />
+
+        <img
+          src="https://static.wixstatic.com/media/311a72_d91b8a7da5264f2696a8a8179b26ceed~mv2.png"
+          alt="Logo 1"
+        />
+
+        <img
+          src="https://static.wixstatic.com/media/311a72_f7603d9789aa43c49b87923774b96a6e~mv2.png"
+          alt="Logo 1"
+        />
+
+        <img
+          src="https://static.wixstatic.com/media/311a72_9a7bc29810764e74a49ebc7e227581c6~mv2.png"
+          alt="Logo 1"
+        />
+
+        <img
+          src="https://static.wixstatic.com/media/311a72_9e6dbdacd9b44f968b74478cf8290ad0~mv2.png"
+          alt="Logo 1"
+        />
+
+        <img
+          src="https://static.wixstatic.com/media/311a72_a2fbf888f4a445f8a63f69539564c8b6~mv2.png"
+          alt="Logo 1"
+        />
+
+        <img
+          src="https://static.wixstatic.com/media/311a72_20c53b797633498e966bdbe7c4b43f9c~mv2.png"
+          alt="Logo 1"
+        />
+      </div>
+    </div>
+  </body>
+</html>

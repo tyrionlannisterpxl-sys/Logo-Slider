@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      body {
+        margin: 0;
+      }
+
+      .slider-wrapper {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+      }
+
+      .marquee-container {
+        overflow: hidden;
+        padding: 20px 60px;
+        background: transparent;
+      }
+
+      .track {
+        display: flex;
+        gap: 60px;
+        will-change: transform;
+      }
+
+      .track img {
+        height: 50px;
+        width: auto;
+        object-fit: contain;
+        filter: grayscale(100%);
+        opacity: 0.6;
+        transition: 0.3s;
+      }
+
+      .track img:hover {
+        filter: grayscale(0%);
+        opacity: 1;
+      }
+
+      /* Arrows */
+      .nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: #961966;
+        color: #fff;
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        cursor: pointer;
+        z-index: 10;
+        font-size: 18px;
+      }
+
+      .nav-left {
+        left: 10px;
+      }
+      .nav-right {
+        right: 10px;
+      }
+
+      .nav-btn:hover {
+        background: #490b31;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slider-wrapper">
+      <button class="nav-btn nav-left">&#10094;</button>
+      <button class="nav-btn nav-right">&#10095;</button>
+
+      <div class="marquee-container">
+        <div class="track" id="track">
+          <!-- Original logos -->
+          <img
+            src="https://static.wixstatic.com/media/311a72_11ec7d28daa0474dbff5d919fe4d7b5e~mv2.png"
+          />
+          <img
+            src="https://static.wixstatic.com/media/311a72_0efc54c722e44c09864df20bef63682e~mv2.png"
+          />
+          <img
+            src="https://static.wixstatic.com/media/311a72_d91b8a7da5264f2696a8a8179b26ceed~mv2.png"
+          />
+          <img
+            src="https://static.wixstatic.com/media/311a72_f7603d9789aa43c49b87923774b96a6e~mv2.png"
+          />
+          <img
+            src="https://static.wixstatic.com/media/311a72_9a7bc29810764e74a49ebc7e227581c6~mv2.png"
+          />
+          <img
+            src="https://static.wixstatic.com/media/311a72_9e6dbdacd9b44f968b74478cf8290ad0~mv2.png"
+          />
+          <img
+            src="https://static.wixstatic.com/media/311a72_a2fbf888f4a445f8a63f69539564c8b6~mv2.png"
+          />
+          <img
+            src="https://static.wixstatic.com/media/311a72_20c53b797633498e966bdbe7c4b43f9c~mv2.png"
+          />
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const track = document.getElementById("track");
+      const leftBtn = document.querySelector(".nav-left");
+      const rightBtn = document.querySelector(".nav-right");
+
+      // Duplicate logos
+      track.innerHTML += track.innerHTML;
+
+      let position = 0;
+      let speed = 0.5;
+      let isPaused = false;
+      let isAnimating = false;
+
+      function animate() {
+        if (!isPaused && !isAnimating) {
+          position -= speed;
+
+          if (Math.abs(position) >= track.scrollWidth / 2) {
+            position = 0;
+          }
+
+          track.style.transform = `translateX(${position}px)`;
+        }
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+
+      // Smooth arrow movement
+      function smoothMove(distance) {
+        if (isAnimating) return;
+
+        isAnimating = true;
+        const duration = 400;
+        const start = position;
+        const startTime = performance.now();
+
+        function easeOut(t) {
+          return 1 - Math.pow(1 - t, 3);
+        }
+
+        function step(time) {
+          const elapsed = time - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          position = start + distance * easeOut(progress);
+          track.style.transform = `translateX(${position}px)`;
+
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            isAnimating = false;
+          }
+        }
+
+        requestAnimationFrame(step);
+      }
+
+      leftBtn.addEventListener("click", () => {
+        smoothMove(200);
+      });
+
+      rightBtn.addEventListener("click", () => {
+        smoothMove(-200);
+      });
+
+      // Pause on hover
+      track.addEventListener("mouseenter", () => (isPaused = true));
+      track.addEventListener("mouseleave", () => (isPaused = false));
+    </script>
+  </body>
+</html>
